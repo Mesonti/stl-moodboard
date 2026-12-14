@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мудборд для сайта СТЛ</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --slide-background: #131313;
+      --slide-ink: #fff;
+      --accent: #ff8000;
+      font-family: "Montserrat", "Avenir Next", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-snap-type: y proximity; }
+
+    body {
+      margin: 0;
+      background: var(--slide-background);
+    }
+
+    .deck {
+      width: 100%;
+    }
+
+    .slide {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      container-type: size;
+      scroll-snap-align: start;
+      background: var(--slide-background);
+      color: var(--slide-ink);
+    }
+
+    @media screen {
+      .slide + .slide { margin-top: 8px; }
+    }
+
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .slide.is-revealing {
+        animation: slide-reveal 520ms cubic-bezier(.2, .7, .3, 1) backwards;
+      }
+
+      .layout-study__example.is-revealing {
+        animation: slide-reveal 620ms cubic-bezier(.2, .7, .3, 1) backwards;
+        animation-delay: var(--reveal-delay, 0ms);
+      }
+
+      @keyframes slide-reveal {
+        from { opacity: .25; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    .cover {
+      --unit: min(1cqw, 1.777778cqh);
+      text-align: center;
+      background:
+        linear-gradient(var(--accent), var(--accent)) left top / 5.208333% 85.925926% no-repeat,
+        linear-gradient(var(--accent), var(--accent)) right top / 35.364583% 9.259259% no-repeat,
+        linear-gradient(var(--accent), var(--accent)) right bottom / 5.208333% 85.925926% no-repeat,
+        linear-gradient(var(--accent), var(--accent)) left bottom / 35.364583% 9.259259% no-repeat,
+        var(--slide-background);
+    }
+
+    .cover__logo {
+      position: absolute;
+      inset: 39.814815% auto auto 50%;
+      width: calc(12.916667 * var(--unit));
+      height: auto;
+      transform: translateX(-50%);
+    }
+
+    .cover__title {
+      position: absolute;
+      inset: 45.9% 8% auto;
+      margin: 0;
+      font-size: calc(4.166667 * var(--unit));
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: .018em;
+      transform: scaleX(1.07);
+    }
+
+    .cover__credits {
+      position: absolute;
+      inset: 81.8% 8% auto;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: calc(1.35 * var(--unit));
+      font-size: calc(1.25 * var(--unit));
+      line-height: 1.3;
+      transform: scaleX(1.08);
+    }
+
+    .brief {
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .brief__copy {
+      display: grid;
+      gap: .9em;
+      width: 88%;
+      font-size: clamp(16px, min(2.083333cqw, 3.703704cqh), 96px);
+      line-height: 1.1;
+      letter-spacing: .018em;
+    }
+
+    .brief p { margin: 0; }
+    .brief__accent { color: var(--accent); }
+
+    .competitors {
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .competitors__content {
+      --unit: min(1cqw, 1.758242cqh);
+      width: min(92%, calc(57.1875 * var(--unit)));
+      line-height: 1.12;
+    }
+
+    .competitors h2 {
+      margin: 0 0 calc(1.35 * var(--unit));
+      font-size: calc(2.5 * var(--unit));
+      font-weight: 400;
+      letter-spacing: .012em;
+    }
+
+    .competitors p {
+      margin: 0;
+      font-size: calc(1.5625 * var(--unit));
+    }
+
+    .competitors__examples {
+      display: grid;
+      gap: calc(1.25 * var(--unit));
+      margin: calc(1.35 * var(--unit)) 0 calc(1.25 * var(--unit));
+    }
+
+    /* Show only the screenshot rows from the supplied reference. */
+    .competitors__row {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1098 / 238;
+    }
+
+    .competitors__row img {
+      position: absolute;
+      width: 174.8634%;
+      height: auto;
+      left: -37.4317%;
+      top: -132.7731%;
+    }
+
+    .competitors__row:nth-child(2) img { top: -242.8571%; }
+    .competitors p.competitors__more { font-size: calc(1.041667 * var(--unit)); }
+    .competitors p.competitors__closing { margin-top: calc(3.35 * var(--unit)); }
+
+    .layout-study {
+      height: auto;
+      min-height: 100dvh;
+      container-type: inline-size;
+    }
+
+    .layout-study__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 620fr) minmax(0, 1042fr);
+      align-items: start;
+      gap: 3.020833cqw;
+      padding: 4.583333cqw 5.208333cqw;
+    }
+
+    .layout-study__copy {
+      font-size: clamp(16px, 1.666667cqw, 48px);
+      line-height: 1.25;
+      letter-spacing: .01em;
+    }
+
+    @media screen and (width > 650px) {
+      .layout-study__copy {
+        position: sticky;
+        top: 100px;
+      }
+    }
+
+    .layout-study__copy h2 {
+      color: var(--accent);
+      margin: 0 0 .65em;
+      font-size: 1em;
+      font-weight: 600;
+    }
+
+    .layout-study__copy p { margin: 0; }
+    .layout-study__copy p + p { margin-top: .3em; }
+    .layout-study__examples { margin: 0; }
+
+    .layout-study__examples--mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Each window exposes one example from the supplied image. */
+    .layout-study__example {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: var(--crop-width, 1042) / var(--crop-height);
+    }
+
+    .layout-study__example img {
+      position: absolute;
+      width: calc(100% * 1920 / var(--crop-width, 1042));
+      height: auto;
+      left: calc(-100% * var(--crop-x, 778) / var(--crop-width, 1042));
+      top: calc(-100% * var(--crop-y) / var(--crop-height));
+    }
+
+    .palette-study { min-height: 0; }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+    }
+
+    .palette__tile { aspect-ratio: 1; }
+    .palette__orange { background: #ff7d00; }
+    .palette__blue { background: #0178bc; }
+
+    .palette__type {
+      display: grid;
+      place-items: center;
+      background: #e7e8e9;
+      color: #080808;
+      font: 600 clamp(12px, 1.666667cqw, 48px) "Gotham Pro", "Montserrat", "Avenir Next", system-ui, sans-serif;
+    }
+
+    .reference-frame {
+      padding-block: 100px;
+      border-radius: 64px;
+      background: #0e0e0e;
+    }
+
+    .competitors {
+      height: auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      container-type: inline-size;
+      padding-block: 100px;
+      background: transparent;
+    }
+
+    .reference-frame .layout-study__grid { padding-block: 0; }
+
+    .conclusion {
+      height: auto;
+      container-type: inline-size;
+      padding: 5.208333cqw;
+      text-align: center;
+    }
+
+    .conclusion h2 {
+      max-width: 82%;
+      margin: 0 auto .5em;
+      font-size: clamp(24px, 2.5cqw, 64px);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .conclusion p {
+      margin: 0 auto;
+      font-size: clamp(16px, 1.666667cqw, 42px);
+      line-height: 1.22;
+    }
+
+    .conclusion p + p { margin-top: .65em; }
+
+    @media screen and (max-width: 650px) {
+      .brief__copy { line-height: 1.3; }
+      .brief__copy br { display: none; }
+      .competitors__content { width: 92%; }
+      .competitors h2 { font-size: 24px; }
+      .competitors p { font-size: 16px; }
+      .competitors p.competitors__more { font-size: 13px; }
+      .competitors__examples { margin-block: 18px 12px; }
+      .competitors p.competitors__closing { margin-top: 20px; }
+      .layout-study__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-block: 28px;
+      }
+      .conclusion { padding-block: 36px; }
+      .conclusion h2 { max-width: none; }
+      .conclusion br { display: none; }
+    }
+
+    @page { size: 16in 9in; margin: 0; }
+
+    @media print {
+      .slide {
+        height: 9in;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide + .slide { break-before: page; }
+      .layout-study {
+        height: auto;
+        min-height: auto;
+        break-inside: auto;
+      }
+      .layout-study__grid { display: block; }
+      .layout-study__examples { margin-top: 24px; }
+      .layout-study__example { break-inside: avoid; }
+      .conclusion { height: auto; }
+      .competitors { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Презентация">
+    <section class="slide cover" aria-labelledby="cover-title">
+      <img class="cover__logo" src="data:image/png;base64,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" width="1077" height="185" alt="СТЛ">
+      <h1 class="cover__title" id="cover-title">мудборд<br>для сайта СТЛ</h1>
+      <footer class="cover__credits">
+        <span>Иван Самышев</span>
+        <span>@ivansamyshev</span>
+      </footer>
+    </section>
+    <section class="slide brief" id="slide-2" aria-label="Потребность бизнеса и задача сайта">
+      <div class="brief__copy">
+        <p><span class="brief__accent">Потребность бизнеса</span> в том, чтобы обновить сайт,
+          <br>сделать его современным и выразительным</p>
+        <p><span class="brief__accent">Задача</span> сайта в том, чтобы показать бренд
+          <br>и получать заявки на грузоперевозки</p>
+      </div>
+    </section>
+    <section class="slide competitors" id="slide-3" aria-labelledby="competitors-title">
+      <div class="competitors__content">
+        <h2 id="competitors-title">Как закрыть потребность<br>с минимальными рисками?</h2>
+        <p>Использовать лучшие практики конкурентов<br>и «больших игроков»</p>
+        <div class="competitors__examples" aria-label="Примеры сайтов">
+          <div class="competitors__row">
+            <img src="stl-competitor-reference.png" alt="Главные страницы Major и FM Logistic">
+          </div>
+          <div class="competitors__row">
+            <img src="stl-competitor-reference.png" alt="Главные страницы NCL Logistic и D Trans">
+          </div>
+        </div>
+        <p class="competitors__more">и другие</p>
+        <p class="competitors__closing">Ниже собраны практики, которые<br>помогут сделать сайт современным</p>
+      </div>
+    </section>
+    <section class="slide layout-study reference-frame" id="slide-4" aria-labelledby="layout-study-title">
+      <div class="layout-study__grid">
+        <div class="layout-study__copy">
+          <h2 id="layout-study-title">Вёрстка и расположение элементов</h2>
+          <p>Использовать крупные изображения и острые углы.</p>
+          <p>В сочетании с крупными шрифтами и 3D-иллюстрациями элементы будут дополнять друг друга</p>
+        </div>
+        <figure class="layout-study__examples" aria-label="Референсы вёрстки">
+          <div class="layout-study__example" style="--crop-y: 88; --crop-height: 627">
+            <img src="stl-layout-reference.png" alt="Тёмный экран о работе автопарка с крупным фото грузовика и сеткой показателей">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 715; --crop-height: 591">
+            <img src="stl-layout-reference.png" alt="Главный экран Xona с крупной иллюстрацией спутника">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 1306; --crop-height: 649">
+            <img src="stl-layout-reference.png" alt="Раздел логистических услуг с крупной типографикой и грузовиком в профиль">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 1955; --crop-height: 729">
+            <img src="stl-layout-reference.png" alt="Сайт «Транспортной корпорации» с красным грузовиком и кнопкой расчёта">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 2684; --crop-height: 634">
+            <img src="stl-layout-reference.png" alt="Светлый экран сервиса управления автопарком с крупной фотографией грузовика">
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="slide layout-study reference-frame" id="slide-5" aria-labelledby="typography-title">
+      <div class="layout-study__grid">
+        <div class="layout-study__copy">
+          <h2 id="typography-title">Типографика</h2>
+          <p>Крупная типографика<br>будет дополнять гротескный<br>логотип и крупные изображения</p>
+        </div>
+        <figure class="layout-study__examples" aria-label="Референсы типографики"
+                style="--crop-x: 786; --crop-width: 1026">
+          <div class="layout-study__example" style="--crop-y: 96; --crop-height: 539">
+            <img src="stl-typography-reference.png" alt="Сайт «Оптитрейд-Карго» с белым заголовком на фотографии склада">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 635; --crop-height: 616">
+            <img src="stl-typography-reference.png" alt="Концепт Seerist с крупным заголовком «See what matters»">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 1251; --crop-height: 643">
+            <img src="stl-typography-reference.png" alt="Экран Nomad Travel с крупной надписью «Путешествия» поверх горного пейзажа">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 1894; --crop-height: 682">
+            <img src="stl-typography-reference.png" alt="Сайт морской логистики с оранжевым акцентом в заголовке и изображением контейнера">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 2576; --crop-height: 453">
+            <img src="stl-typography-reference.png" alt="Сайт «Центр логистика» с заголовком о паллетной доставке и фотографиями грузовика и груза">
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="slide layout-study reference-frame" id="slide-6" aria-labelledby="illustrations-title">
+      <div class="layout-study__grid">
+        <div class="layout-study__copy">
+          <h2 id="illustrations-title">Иконки и иллюстрации</h2>
+          <p>Для оформления использовать 3D-иллюстрации.</p>
+          <p>Векторные иконки использовать для навигации и действий, например для звонка или письма.</p>
+        </div>
+        <figure class="layout-study__examples layout-study__examples--mosaic" aria-label="Референсы 3D-иллюстраций"
+                style="--crop-width: 521; --crop-height: 521">
+          <div class="layout-study__example" style="--crop-y: 88">
+            <img src="stl-illustrations-reference.png" alt="Кольцевая 3D-диаграмма">
+          </div>
+          <div class="layout-study__example" style="--crop-x: 1299; --crop-y: 88">
+            <img src="stl-illustrations-reference.png" alt="Погрузчик с коробками">
+          </div>
+          <div class="layout-study__example" style="--crop-y: 609">
+            <img src="stl-illustrations-reference.png" alt="Глобус с монетами">
+          </div>
+          <div class="layout-study__example" style="--crop-x: 1299; --crop-y: 609">
+            <img src="stl-illustrations-reference.png" alt="Объёмная композиция с числом 25%">
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="slide layout-study palette-study reference-frame" id="slide-7" aria-labelledby="palette-title">
+      <div class="layout-study__grid">
+        <div class="layout-study__copy">
+          <h2 id="palette-title">Цвет и шрифт</h2>
+          <p>Использовать цвета и шрифт из брендбука. Они дополнят предложенное оформление.</p>
+        </div>
+        <figure class="palette" aria-label="Фирменная палитра и шрифт">
+          <div class="palette__tile palette__orange" role="img" aria-label="Оранжевый #FF7D00"></div>
+          <div class="palette__tile palette__blue" role="img" aria-label="Синий #0178BC"></div>
+          <div class="palette__tile palette__type">Gotham Pro</div>
+        </figure>
+      </div>
+    </section>
+    <section class="slide conclusion" id="slide-8" aria-labelledby="conclusion-title">
+      <h2 id="conclusion-title">Предложенные решения — гипотезы, основанные на лучших практиках и результатах исследования</h2>
+      <p>Задача дизайна — сделать сайт удобным<br>
+        и сохранить узнаваемость бренда.</p>
+      <p>Проверить, как сайт справляется с этой задачей, можно после запуска.</p>
+    </section>
+  </main>
+  <script>
+    if ("IntersectionObserver" in window &&
+        window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const reveal = (entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+
+          entry.target.classList.add("is-revealing");
+          observer.unobserve(entry.target);
+        }
+      };
+
+      const slideObserver = new IntersectionObserver(reveal, { rootMargin: "0px 0px -6% 0px" });
+      document.querySelectorAll(".deck > .slide").forEach((slide) => {
+        slideObserver.observe(slide);
+      });
+
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top ||
+          a.boundingClientRect.left - b.boundingClientRect.left);
+        const startsByGroup = new Map();
+        for (const { target } of visible) {
+          const group = target.parentElement;
+          const starts = startsByGroup.get(group) ?? 0;
+          target.style.setProperty("--reveal-delay", `${starts * 150}ms`);
+          startsByGroup.set(group, starts + 1);
+        }
+        reveal(visible, observer);
+      });
+      document.querySelectorAll(".layout-study__example").forEach((example) => {
+        imageObserver.observe(example);
+      });
+    }
+  </script>
+</body>
+</html>
